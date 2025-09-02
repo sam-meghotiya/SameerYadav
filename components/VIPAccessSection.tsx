@@ -49,7 +49,7 @@ export function VIPAccessSection() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-32 bg-black text-white overflow-hidden">
+    <section ref={sectionRef} id="vip-access-section" className="relative py-32 bg-black text-white overflow-hidden">
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-white to-transparent rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-white to-transparent rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
