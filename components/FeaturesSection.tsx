@@ -1,4 +1,5 @@
 
+
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import { ImageWithFallback } from './ImageWithFallback';
@@ -16,31 +17,31 @@ const MotionSpan = motion('span');
 const features: Feature[] = [
     {
       title: "Your Personal AI Learning Architect.",
-      description: "Aura analyzes your unique learning style—visual, auditory, or kinesthetic—to build dynamic learning paths, mind maps, and notes just for you. It's not one-size-fits-all; it's one-size-fits-one.",
+      description: "Orvantaa analyzes your unique learning style—visual, auditory, or kinesthetic—to build dynamic learning paths, mind maps, and notes just for you. It's not one-size-fits-all; it's one-size-fits-one.",
       icon: "🗺️",
       number: "01",
-      image: "https://images.unsplash.com/photo-1557835222-95f6e85e5c26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHBhdGh3YXlzJTIwbmV0d29ya3xlbnwxfHx8fDE3MTc4NzMwMDB8MA&ixlib=rb-4.0.3&q=80&w=1080"
+      image: "https://images.unsplash.com/photo-1634017835447-355185628234?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwYWklMjBuZXR3b3JrJTIwZ2xvd2luZ3xlbnwxfHx8fDE3MTg2NTg3NjZ8MA&ixlib=rb-4.0.3&q=80&w=1080"
     },
     {
       title: "Learn by Talking, Not Just Tapping.",
-      description: "Engage in natural, voice-first conversations with Aura. Ask questions, practice concepts, and get instant feedback with 98% accuracy across multiple languages. It's your 24/7 AI tutor.",
+      description: "Engage in natural, voice-first conversations with Orvantaa. Ask questions, practice concepts, and get instant feedback with 98% accuracy across multiple languages. It's your 24/7 AI tutor.",
       icon: "🎤",
       number: "02",
-      image: "https://images.unsplash.com/photo-1599374149279-53f93003ac61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHZvaWNlJTIwd2F2ZXN8ZW58MXx8fHwxNzE3ODczMDM0fDA&ixlib=rb-4.0.3&q=80&w=1080"
+      image: "https://images.unsplash.com/photo-1620712943543-95fc69623ba4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwYWklMjBzb3VuZCUyMHdhdmV8ZW58MXx8fHwxNzE4NjU4ODI4fDA&ixlib=rb-4.0.3&q=80&w=1080"
     },
     {
       title: "Turn Learning into a Winning Streak.",
       description: "Master topics through adaptive quizzes, dynamic question sets, and peer competitions. Earn achievements and watch real-time celebrations that build confidence with every correct answer.",
       icon: "🏆",
       number: "03",
-      image: "https://images.unsplash.com/photo-1634129235068-1b6b5530062a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdhbWlmaWNhdGlvbiUyMGxpZ2h0fGVufDF8fHx8MTcxNzg3MzEwNHww&ixlib=rb-4.0.3&q=80&w=1080"
+      image: "https://images.unsplash.com/photo-1678235254929-153765f02c46?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwYWklMjB0cm9waHl8ZW58MXx8fHwxNzE4NjU4ODg2fDA&ixlib=rb-4.0.3&q=80&w=1080"
     },
     {
       title: "See Your Progress, Not Just Problems.",
-      description: "Track your growth with concrete metrics. Experience up to 91% faster problem-solving and a significant reduction in learning anxiety. Aura shows you how far you've come, not just what's next.",
+      description: "Track your growth with concrete metrics. Experience up to 91% faster problem-solving and a significant reduction in learning anxiety. Orvantaa shows you how far you've come, not just what's next.",
       icon: "📊",
       number: "04",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwZ3Jvd3RofGVufDF8fHx8MTcxNzg3MzE0NHww&ixlib=rb-4.0.3&q=80&w=1080"
+      image: "https://images.unsplash.com/photo-1634002621421-a35639b7a4c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwYWklMjBkYXRhJTIwdmlzdWFsaXphdGlvbnxlbnwxfHx8fDE3MTg2NTg5MzN8MA&ixlib=rb-4.0.3&q=80&w=1080"
     }
 ];
 

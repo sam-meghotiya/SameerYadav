@@ -13,19 +13,19 @@ const MotionBlockquote = motion('blockquote');
 
 const testimonials: Testimonial[] = [
   {
-    quote: "Aura isn't just a tool; it's a partner. It anticipates my workflow in a way that feels like magic. My productivity has genuinely doubled.",
+    quote: "Orvantaa isn't just a tool; it's a partner. It anticipates my workflow in a way that feels like magic. My productivity has genuinely doubled.",
     author: "Elena Rodriguez",
     title: "Lead AI Researcher, Synthara",
     avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d"
   },
   {
-    quote: "The depth of insight Aura provides is unparalleled. It uncovers connections in data that I would have spent weeks searching for. It's a paradigm shift for deep learning.",
+    quote: "The depth of insight Orvantaa provides is unparalleled. It uncovers connections in data that I would have spent weeks searching for. It's a paradigm shift for deep learning.",
     author: "Ben Carter",
     title: "Founder & CTO, QuantumLeap",
     avatar: "https://i.pravatar.cc/150?u=a042581f4e29026705d"
   },
   {
-    quote: "I was skeptical about another AI assistant, but Aura learns you. It adapts, evolves, and genuinely enhances your cognitive process. There's nothing else like it.",
+    quote: "I was skeptical about another AI assistant, but Orvantaa learns you. It adapts, evolves, and genuinely enhances your cognitive process. There's nothing else like it.",
     author: "Aisha Khan",
     title: "Innovation Strategist, FutureWorks",
     avatar: "https://i.pravatar.cc/150?u=a042581f4e29026706d"
@@ -105,7 +105,7 @@ export function TestimonialsSection() {
             What Our Vanguards Say
           </MotionH2>
           <MotionP className="mt-4 text-xl text-gray-600 max-w-2xl mx-auto">
-            Early pioneers are already shaping the future with Aura. Here's what they've discovered.
+            Early pioneers are already shaping the future with Orvantaa. Here's what they've discovered.
           </MotionP>
         </MotionDiv>
 
