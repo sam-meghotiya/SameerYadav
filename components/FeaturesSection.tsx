@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import { ImageWithFallback } from './ImageWithFallback';
 import { useInView } from '../hooks/useInView';
 import { useScrollPosition } from '../hooks/useScrollPosition';
@@ -44,6 +44,48 @@ const features: Feature[] = [
     }
 ];
 
+// Animation variants for a more dynamic and staggered entrance
+const rowVariants: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const imageVariants = (isEven: boolean): Variants => ({
+  hidden: { opacity: 0, x: isEven ? 50 : -50, scale: 0.95 },
+  visible: { 
+    opacity: 1, 
+    x: 0, 
+    scale: 1,
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+  },
+});
+
+const textContentVariants = (isEven: boolean): Variants => ({
+    hidden: { opacity: 0, x: isEven ? -50 : 50 },
+    visible: { 
+      opacity: 1, 
+      x: 0,
+      transition: { 
+        duration: 0.7, 
+        ease: [0.22, 1, 0.36, 1],
+        staggerChildren: 0.1 
+      }
+    },
+});
+
+const textItemVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
 function FeatureRow({ feature, index }: { feature: Feature; index: number }) {
   const [cardRef, cardInView] = useInView<HTMLDivElement>(0.3);
   const isEven = index % 2 === 0;
@@ -51,22 +93,18 @@ function FeatureRow({ feature, index }: { feature: Feature; index: number }) {
   return (
     <MotionDiv
       ref={cardRef}
-      className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center`}
-      initial={{ opacity: 0, y: 80 }}
-      animate={cardInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
-      transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+      className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+      variants={rowVariants}
+      initial="hidden"
+      animate={cardInView ? "visible" : "hidden"}
     >
       <MotionDiv 
         className={`space-y-8 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
-        initial={{ opacity: 0, x: isEven ? -50 : 50 }}
-        animate={cardInView ? { opacity: 1, x: 0 } : { opacity: 0, x: isEven ? -50 : 50 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
+        variants={textContentVariants(isEven)}
       >
         <MotionDiv
           className="flex items-center space-x-4"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={cardInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          variants={textItemVariants}
         >
           <div className="w-16 h-16 bg-black rounded-2xl flex items-center justify-center">
             <span className="text-white text-xl font-medium">{feature.number}</span>
@@ -81,26 +119,20 @@ function FeatureRow({ feature, index }: { feature: Feature; index: number }) {
         </MotionDiv>
         <MotionH3 
           className="text-3xl md:text-4xl lg:text-5xl text-black leading-tight tracking-tight font-bold"
-          initial={{ opacity: 0, y: 20 }}
-          animate={cardInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          variants={textItemVariants}
         >
           {feature.title}
         </MotionH3>
         <MotionP 
           className="text-lg text-gray-600 leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          animate={cardInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          variants={textItemVariants}
         >
           {feature.description}
         </MotionP>
       </MotionDiv>
       <MotionDiv 
         className={`relative ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
-        initial={{ opacity: 0, x: isEven ? 50 : -50 }}
-        animate={cardInView ? { opacity: 1, x: 0 } : { opacity: 0, x: isEven ? 50 : -50 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
+        variants={imageVariants(isEven)}
       >
         <div className="aspect-square bg-black/5 rounded-3xl overflow-hidden shadow-2xl shadow-black/10">
           <ImageWithFallback
@@ -143,7 +175,7 @@ export function FeaturesSection() {
             className="inline-flex items-center px-4 py-2 bg-black/5 backdrop-blur-sm border border-black/10 rounded-full mb-8"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={headerInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
           >
             <div className="w-2 h-2 bg-black rounded-full mr-3"></div>
             <span className="text-black/70 text-sm tracking-widest uppercase font-medium">Features</span>
@@ -154,7 +186,7 @@ export function FeaturesSection() {
               className="text-5xl md:text-6xl lg:text-7xl text-black tracking-tight leading-none font-extrabold"
               initial={{ opacity: 0, y: 30 }}
               animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
             >
               Beyond Traditional
               <br />
@@ -162,7 +194,7 @@ export function FeaturesSection() {
                 className="bg-gradient-to-r from-black via-gray-800 to-black bg-clip-text text-transparent"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={headerInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
               >
                 Intelligence
               </MotionSpan>
@@ -171,13 +203,13 @@ export function FeaturesSection() {
               className="w-24 h-px bg-gradient-to-r from-transparent via-black/30 to-transparent mx-auto"
               initial={{ scaleX: 0 }}
               animate={headerInView ? { scaleX: 1 } : { scaleX: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
             />
             <MotionP 
               className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
             >
               Experience AI that doesn't just respond—it anticipates, learns, and evolves with you through revolutionary capabilities that redefine intelligence.
             </MotionP>
