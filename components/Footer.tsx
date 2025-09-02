@@ -22,7 +22,16 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="text-center md:text-left">
-            <h3 className="text-xl text-white font-bold">Aura AI</h3>
+            <div className="flex items-baseline gap-4 justify-center md:justify-start">
+              <h3 className="text-xl text-white font-bold">
+                <a href="/about" aria-label="About Orvantaa" className="hover:text-gray-300 transition-colors duration-300">
+                  Orvantaa
+                </a>
+              </h3>
+              <a href="/about" className="text-sm text-gray-400 hover:text-white transition-colors duration-300 border-l border-gray-700 pl-4">
+                About
+              </a>
+            </div>
             <p className="text-sm mt-1">The Future Learns You.</p>
           </div>
           <div className="flex items-center space-x-6">
@@ -38,7 +47,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-gray-800 text-center text-sm">
-          <p>&copy; {new Date().getFullYear()} Aura AI. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Orvantaa. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -7,7 +7,7 @@ const MotionDiv = motion('div');
 const MotionH1 = motion('h1');
 const MotionSpan = motion('span');
 const MotionP = motion('p');
-const MotionButton = motion('button');
+const MotionA = motion('a');
 
 export function HeroSection() {
   const { scrollY } = useScroll();
@@ -127,8 +127,9 @@ export function HeroSection() {
         </MotionP>
         
         {/* CTA Button */}
-        <MotionButton 
-          className="group relative px-8 py-4 bg-white text-black text-lg font-semibold hover:bg-gray-100 transition-all duration-300 rounded-full overflow-hidden"
+        <MotionA
+          href="#vip-access-section"
+          className="group relative inline-block px-8 py-4 bg-white text-black text-lg font-semibold hover:bg-gray-100 transition-all duration-300 rounded-full overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.2 }}
@@ -137,7 +138,7 @@ export function HeroSection() {
         >
           <span className="relative z-10">Request Early Access</span>
           <div className="absolute inset-0 bg-gradient-to-r from-white to-gray-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        </MotionButton>
+        </MotionA>
         
         {/* Scroll Indicator */}
         <MotionDiv 

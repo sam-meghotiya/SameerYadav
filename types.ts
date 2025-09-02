@@ -1,4 +1,3 @@
-
 export interface Feature {
   title: string;
   description: string;
@@ -7,6 +6,7 @@ export interface Feature {
   image: string;
 }
 
+// Fix: Define and export the Testimonial interface to resolve an import error in TestimonialsSection.tsx.
 export interface Testimonial {
   quote: string;
   author: string;
