@@ -1,0 +1,194 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ImageWithFallback } from './ImageWithFallback';
+import { useInView } from '../hooks/useInView';
+import { useScrollPosition } from '../hooks/useScrollPosition';
+import type { Feature } from '../types';
+
+// Fix: Using motion('TAG') to create components to avoid potential TypeScript resolution issues with the motion.TAG syntax.
+const MotionDiv = motion('div');
+const MotionH3 = motion('h3');
+const MotionP = motion('p');
+const MotionH2 = motion('h2');
+const MotionSpan = motion('span');
+
+const features: Feature[] = [
+    {
+      title: "It learns you before you learn it.",
+      description: "Advanced neural patterns that adapt to your thinking style, preferences, and goals before you even realize them yourself.",
+      icon: "🧠",
+      number: "01",
+      image: "https://images.unsplash.com/photo-1645839078449-124db8a049fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB0ZWNobm9sb2d5JTIwbmV1cmFsJTIwbmV0d29ya3xlbnwxfHx8fDE3NTYzMDgxNzl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+    },
+    {
+      title: "Answers before you even ask.",
+      description: "Lightning-fast problem solving with context awareness that anticipates your needs and delivers solutions instantly.",
+      icon: "⚡",
+      number: "02",
+      image: "https://images.unsplash.com/photo-1679639539537-0d2e452890f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwYnJhaW4lMjBhYnN0cmFjdHxlbnwxfHx8fDE3NTYzMDgxNzl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+    },
+    {
+      title: "Unlock hidden levels of learning.",
+      description: "Discover knowledge pathways and connections that traditional learning methods never reveal.",
+      icon: "🔓",
+      number: "03",
+      image: "https://images.unsplash.com/photo-1588333238932-00b5d607f7e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBtaW5pbWFsaXN0JTIwYWJzdHJhY3QlMjBibGFjayUyMHdoaXRlfGVufDF8fHx8MTc1NjMwODE3OHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+    },
+    {
+      title: "Track achievements others can't see.",
+      description: "Uncover your true potential with metrics and insights that reveal capabilities beyond conventional assessments.",
+      icon: "👁️",
+      number: "04",
+      image: "https://images.unsplash.com/photo-1645839078449-124db8a049fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB0ZWNobm9sb2d5JTIwbmV1cmFsJTIwbmV0d29ya3hlbnwxfHx8fDE3NTYzMDgxNzl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+    }
+];
+
+function FeatureRow({ feature, index }: { feature: Feature; index: number }) {
+  const [cardRef, cardInView] = useInView<HTMLDivElement>(0.3);
+  const isEven = index % 2 === 0;
+
+  return (
+    <MotionDiv
+      ref={cardRef}
+      className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center`}
+      initial={{ opacity: 0, y: 80 }}
+      animate={cardInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
+      transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+    >
+      <MotionDiv 
+        className={`space-y-8 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
+        initial={{ opacity: 0, x: isEven ? -50 : 50 }}
+        animate={cardInView ? { opacity: 1, x: 0 } : { opacity: 0, x: isEven ? -50 : 50 }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+      >
+        <MotionDiv
+          className="flex items-center space-x-4"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={cardInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+        >
+          <div className="w-16 h-16 bg-black rounded-2xl flex items-center justify-center">
+            <span className="text-white text-xl font-medium">{feature.number}</span>
+          </div>
+          <MotionDiv
+            className="text-5xl"
+            animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.05, 1] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }}
+          >
+            {feature.icon}
+          </MotionDiv>
+        </MotionDiv>
+        <MotionH3 
+          className="text-3xl md:text-4xl lg:text-5xl text-black leading-tight tracking-tight font-bold"
+          initial={{ opacity: 0, y: 20 }}
+          animate={cardInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          {feature.title}
+        </MotionH3>
+        <MotionP 
+          className="text-lg text-gray-600 leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          animate={cardInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+        >
+          {feature.description}
+        </MotionP>
+      </MotionDiv>
+      <MotionDiv 
+        className={`relative ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
+        initial={{ opacity: 0, x: isEven ? 50 : -50 }}
+        animate={cardInView ? { opacity: 1, x: 0 } : { opacity: 0, x: isEven ? 50 : -50 }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+      >
+        <div className="aspect-square bg-black/5 rounded-3xl overflow-hidden shadow-2xl shadow-black/10">
+          <ImageWithFallback
+            src={feature.image}
+            alt={feature.title}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </MotionDiv>
+    </MotionDiv>
+  );
+}
+
+export function FeaturesSection() {
+  const scrollY = useScrollPosition();
+  const [headerRef, headerInView] = useInView<HTMLDivElement>(0.2);
+
+  return (
+    <section className="relative py-32 bg-gradient-to-b from-white via-gray-50/30 to-white overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden">
+        <MotionDiv
+          className="absolute top-1/4 -right-32 w-96 h-96 bg-gradient-to-br from-black/5 to-transparent rounded-full blur-3xl"
+          style={{ y: scrollY * 0.2 }}
+        />
+        <MotionDiv
+          className="absolute bottom-1/4 -left-32 w-96 h-96 bg-gradient-to-tr from-gray-900/5 to-transparent rounded-full blur-3xl"
+          style={{ y: scrollY * -0.1 }}
+        />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-6">
+        <MotionDiv 
+          ref={headerRef}
+          className="text-center mb-24"
+          initial={{ opacity: 0, y: 40 }}
+          animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          transition={{ duration: 0.8 }}
+        >
+          <MotionDiv
+            className="inline-flex items-center px-4 py-2 bg-black/5 backdrop-blur-sm border border-black/10 rounded-full mb-8"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={headerInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <div className="w-2 h-2 bg-black rounded-full mr-3"></div>
+            <span className="text-black/70 text-sm tracking-widest uppercase font-medium">Features</span>
+          </MotionDiv>
+
+          <div className="space-y-8">
+            <MotionH2 
+              className="text-5xl md:text-6xl lg:text-7xl text-black tracking-tight leading-none font-extrabold"
+              initial={{ opacity: 0, y: 30 }}
+              animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              Beyond Traditional
+              <br />
+              <MotionSpan 
+                className="bg-gradient-to-r from-black via-gray-800 to-black bg-clip-text text-transparent"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={headerInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+              >
+                Intelligence
+              </MotionSpan>
+            </MotionH2>
+            <MotionDiv
+              className="w-24 h-px bg-gradient-to-r from-transparent via-black/30 to-transparent mx-auto"
+              initial={{ scaleX: 0 }}
+              animate={headerInView ? { scaleX: 1 } : { scaleX: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            />
+            <MotionP 
+              className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+            >
+              Experience AI that doesn't just respond—it anticipates, learns, and evolves with you through revolutionary capabilities that redefine intelligence.
+            </MotionP>
+          </div>
+        </MotionDiv>
+
+        <div className="space-y-32">
+          {features.map((feature, index) => (
+            <FeatureRow key={index} feature={feature} index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
